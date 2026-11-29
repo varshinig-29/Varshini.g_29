@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Shopping Budget Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🛍️ SHOP SMART</div>
+        <div class="nav-tag">ALGORITHM EXPLORER</div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="tag">SMART SHOPPING SOLUTION</span>
+            <h1>Shop More.<br><span>Spend Smarter.</span></h1>
+            <p>
+                Find the best combination of products within your budget
+                using four powerful algorithms.
+            </p>
+        </section>
+
+        <section class="info-grid">
+            <div class="info-card">
+                <h3>🎯 Problem</h3>
+                <p>Select products without exceeding the shopping budget.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>💡 Real-Life Use</h3>
+                <p>Helps customers make better shopping decisions.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>⚡ Objective</h3>
+                <p>Maximize total product value within the budget.</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>💰 Set Your Shopping Budget</h2>
+
+            <input type="number" id="budget"
+                   placeholder="Enter budget (Example: 5000)"
+                   min="1">
+
+            <h2 class="subheading">🛒 Add Your Products</h2>
+
+            <div class="product-inputs">
+                <input type="text" id="productName" placeholder="Product name">
+                <input type="number" id="productPrice" placeholder="Price ₹" min="1">
+                <input type="number" id="productValue" placeholder="Product value" min="1">
+                <button class="add-btn" onclick="addProduct()">+ Add Product</button>
+            </div>
+
+            <p class="hint">Product value is a score you assign to each product. Higher value means higher priority.</p>
+
+            <p id="message"></p>
+
+            <h3>Available Products</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price (₹)</th>
+                            <th>Value</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productList"></tbody>
+                </table>
+            </div>
+
+            <button class="run-btn" onclick="compareAll()">
+                🚀 RUN ALL ALGORITHMS & COMPARE
+            </button>
+        </section>
+
+        <section class="panel">
+            <h2>🧠 Explore Algorithms</h2>
+            <p class="section-desc">Select an algorithm to understand how it solves your shopping problem.</p>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showAlgorithm('brute',this)">Brute Force</button>
+                <button class="tab" onclick="showAlgorithm('greedy',this)">Greedy</button>
+                <button class="tab" onclick="showAlgorithm('dp',this)">Dynamic Programming</button>
+                <button class="tab" onclick="showAlgorithm('backtracking',this)">Backtracking</button>
+            </div>
+
+            <div id="algorithmDetails">
+                <h3>Brute Force Algorithm</h3>
+                <p>Select an algorithm to see its explanation and result.</p>
+            </div>
+        </section>
+
+        <section class="panel" id="comparison">
+            <h2>📊 Algorithm Comparison</h2>
+            <p class="section-desc">Compare the performance and results of all four approaches.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Selected Products</th>
+                            <th>Total Cost</th>
+                            <th>Total Value</th>
+                            <th>Time Complexity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonResults">
+                        <tr>
+                            <td colspan="5">Run all algorithms to see the comparison.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="bestResult"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Smart Shopping Budget Optimizer | Algorithm Explorer Project</p>
+        <p>Built using HTML, CSS and JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
